@@ -1,8 +1,9 @@
-# Recoil todo example
+> [!CAUTION]
+> Recoil is archived and incompatible with React 19. This example requires
+> React 18; upgrading React or React DOM to 19, including via `vp up -L`, causes
+> a runtime error. See [Recoil's React 19 issue](https://github.com/facebookexperimental/Recoil/issues/2318).
 
-This example uses React 18 because Recoil 0.7.7 accesses React internals that
-are unavailable in React 19. Do not upgrade React or React DOM to 19 while
-using Recoil.
+# Recoil todo example
 
 ## End-to-end tests
 
