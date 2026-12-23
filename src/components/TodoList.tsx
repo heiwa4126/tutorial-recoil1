@@ -6,19 +6,19 @@ import TodoItem from "./TodoItem";
 import { filteredTodoListState } from "../recoil_state";
 
 const TodoList = () => {
-	const todoList = useRecoilValue(filteredTodoListState);
-	return (
-		<>
-			<TodoListStats />
-			<div style={{ display: "flex", gap: "10px" }}>
-				<TodoItemCreator />
-				<TodoListFilters />
-			</div>
-			{todoList.map((todoItem) => (
-				<TodoItem item={todoItem} key={todoItem.id} />
-			))}
-		</>
-	);
+  const todoList = useRecoilValue(filteredTodoListState);
+  return (
+    <>
+      <TodoListStats />
+      <div style={{ display: "flex", gap: "10px" }}>
+        <TodoItemCreator />
+        <TodoListFilters />
+      </div>
+      {todoList.map((todoItem) => (
+        <TodoItem item={todoItem} key={todoItem.id} />
+      ))}
+    </>
+  );
 };
 
 export default TodoList;

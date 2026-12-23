@@ -1,50 +1,50 @@
 import React from "react";
 import { useRecoilState } from "recoil";
-import { todoListState } from "../recoil_state";
+import { todoListState, type Todo } from "../recoil_state";
 
-const replaceItemAtIndex = (arr, index, newValue) => {
-	return [...arr.slice(0, index), newValue, ...arr.slice(index + 1)];
+const replaceItemAtIndex = (arr: Todo[], index: number, newValue: Todo) => {
+  return [...arr.slice(0, index), newValue, ...arr.slice(index + 1)];
 };
 
-const removeItemAtIndex = (arr, index) => {
-	return [...arr.slice(0, index), ...arr.slice(index + 1)];
+const removeItemAtIndex = (arr: Todo[], index: number) => {
+  return [...arr.slice(0, index), ...arr.slice(index + 1)];
 };
 
-const TodoItem = ({ item }) => {
-	const [todoList, setTodoList] = useRecoilState(todoListState);
-	const index = todoList.findIndex((listItem) => listItem === item);
+const TodoItem = ({ item }: { item: Todo }) => {
+  const [todoList, setTodoList] = useRecoilState(todoListState);
+  const index = todoList.findIndex((listItem) => listItem === item);
 
-	const editItemText = ({ target: { value } }) => {
-		const newList = replaceItemAtIndex(todoList, index, {
-			...item,
-			text: value
-		});
+  const editItemText = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const newList = replaceItemAtIndex(todoList, index, {
+      ...item,
+      text: event.target.value,
+    });
 
-		setTodoList(newList);
-	};
+    setTodoList(newList);
+  };
 
-	const toggleItemCompletion = () => {
-		const newList = replaceItemAtIndex(todoList, index, {
-			...item,
-			isComplete: !item.isComplete
-		});
+  const toggleItemCompletion = () => {
+    const newList = replaceItemAtIndex(todoList, index, {
+      ...item,
+      isComplete: !item.isComplete,
+    });
 
-		setTodoList(newList);
-	};
+    setTodoList(newList);
+  };
 
-	const deleteItem = () => {
-		const newList = removeItemAtIndex(todoList, index);
+  const deleteItem = () => {
+    const newList = removeItemAtIndex(todoList, index);
 
-		setTodoList(newList);
-	};
+    setTodoList(newList);
+  };
 
-	return (
-		<div>
-			<input type="text" value={item.text} onChange={editItemText} />
-			<input type="checkbox" checked={item.isComplete} onChange={toggleItemCompletion} />
-			<button onClick={deleteItem}>X</button>
-		</div>
-	);
+  return (
+    <div>
+      <input type="text" value={item.text} onChange={editItemText} />
+      <input type="checkbox" checked={item.isComplete} onChange={toggleItemCompletion} />
+      <button onClick={deleteItem}>X</button>
+    </div>
+  );
 };
 
 export default TodoItem;
